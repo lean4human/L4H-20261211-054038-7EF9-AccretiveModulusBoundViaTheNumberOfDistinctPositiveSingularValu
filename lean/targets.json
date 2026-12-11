@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-054038-7EF9-AccretiveModulusBoundViaTheNumberOfDistinctPositiveSingularValu",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Notation: $\\operatorname{Re}X=(X+X^*)/2$, $|X|=(X^*X)^{1/2}$, $X$ is accretive if $\\operatorname{Re}X\\ge0$, and $\\le$ is the Loewner order. Let $m(X)$ be the number of distinct positive singular values of $X$ (so $m(0)=0$). For every $n$ and every accretive $X\\in M_n(\\mathbb C)$, $0\\le\\operatorname{Re}X\\le m(X)|X|\\le\\operatorname{rank}(X)|X|\\le n|X|$. The case $X=0$ and singular $X$ are included.",
+          "title": "Accretive modulus bound via the number of distinct positive singular values",
+          "value": "This matrix inequality underlies all the density bounds in the note: pairing it with a density via the trace gives a density-independent bound on the quotient of the trace of the density times the Hermitian part by the trace of the density times the modulus, answering the question of Section 11.2(5) of Abed–Nikolaeva–Novikov (2026).\n\nThe proof works along the eigenspaces of the modulus and applies the projection-count form of Hayashi's pinching inequality, together with the relation that on each eigenspace the matrix multiplies the norm of every vector by the corresponding singular value, and Cauchy–Schwarz. This bounds the Hermitian part by the number of distinct positive singular values times the modulus, which is at most the rank, hence at most the dimension."
+        },
+        "zh": {
+          "statement": "记号：$\\operatorname{Re}X=(X+X^*)/2$，$|X|=(X^*X)^{1/2}$，若 $\\operatorname{Re}X\\ge0$ 则称 $X$ 为增生（accretive）矩阵，$\\le$ 为 Loewner 序。设 $m(X)$ 为 $X$ 的互异正奇异值个数（$m(0)=0$）。对每个 $n$ 及每个增生矩阵 $X\\in M_n(\\mathbb C)$，有 $0\\le\\operatorname{Re}X\\le m(X)|X|\\le\\operatorname{rank}(X)|X|\\le n|X|$。$X=0$ 与奇异的 $X$ 均包含在内。",
+          "title": "以互异正奇异值个数为系数、用模控制增生矩阵实部的上界",
+          "value": "该矩阵不等式是本文所有密度上界的基础：通过迹将其与密度配对，可得密度与实部乘积之迹除以密度与模乘积之迹这一商的、与密度无关的上界，从而回答 Abed–Nikolaeva–Novikov（2026）第 11.2(5) 节的问题。\n\n证明沿模的特征子空间进行，使用 Hayashi pinching 不等式的投影个数形式，结合在每个特征子空间上矩阵把每个向量的范数乘以相应奇异值这一关系及 Cauchy–Schwarz 不等式，得到实部被互异正奇异值个数乘以模所控制；该个数不超过秩，因而不超过维数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 91–95",
+        "path": "README.md",
+        "prior_credit": "Haobo Ma and Wenlin Zhang (this note); the method is Hayashi's (2001) pinching inequality in the projection-count form of Ogawa–Hayashi (2002). Abed–Nikolaeva–Novikov (2026), Proposition 5.44(c), gave the case of dimension two (the Hermitian part is at most twice the modulus).",
+        "revision": "52a5eb45ab2b486f12e8f609adde63fba74a8bee",
+        "sha256": "da3295f234557e50f1c07ce137521bb20f72b702a8810f1bdfc86685e3896e47"
+      },
+      "state": "preparing",
+      "target_digest": "87c2def50c3688dff1e8432c8c511db30a08e192105f7f81f78d3d22bc7cb830"
+    }
+  }
 }
