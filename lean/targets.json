@@ -24,6 +24,30 @@
           "value": "该矩阵不等式是本文所有密度上界的基础：通过迹将其与密度配对，可得密度与实部乘积之迹除以密度与模乘积之迹这一商的、与密度无关的上界，从而回答 Abed–Nikolaeva–Novikov（2026）第 11.2(5) 节的问题。\n\n证明沿模的特征子空间进行，使用 Hayashi pinching 不等式的投影个数形式，结合在每个特征子空间上矩阵把每个向量的范数乘以相应奇异值这一关系及 Cauchy–Schwarz 不等式，得到实部被互异正奇异值个数乘以模所控制；该个数不超过秩，因而不超过维数。"
         }
       },
+      "review": {
+        "boundary_cases": "$X=0$ included ($m(0)=0$, all terms zero). Singular $X$ (zero singular values) included. $n=0$ is trivially included in the Lean encoding.",
+        "correspondence": {
+          "conclusion": "$0\\le\\operatorname{Re}X\\le m(X)|X|\\le\\operatorname{rank}(X)|X|\\le n|X|$ in the Loewner order.",
+          "correspondence": "The Lean statement quantifies over all n, X and every P with `P.PosSemidef ∧ P * P = Xᴴ * X`; since the PSD square root exists and is unique, P is exactly |X| = (X^*X)^{1/2}, and `reMat X = (1/2)•(X+Xᴴ)` is Re X. Accretivity is `(reMat X).PosSemidef`, the Loewner order is PSD-ness of the difference, and `distinctPosSV P` counts the (finite) set of positive eigenvalues of |X|, i.e. distinct positive singular values, giving 0 for X = 0 as the source stipulates. All four links of the chain 0 ≤ Re X ≤ m(X)|X| ≤ rank(X)|X| ≤ n|X| are stated as separate conjuncts with no added or dropped hypotheses.",
+          "definitions": "$\\operatorname{Re}X=(X+X^*)/2$; $|X|=(X^*X)^{1/2}$ (positive semidefinite square root); $X$ is accretive if $\\operatorname{Re}X\\ge0$. $m(X)$ is the number of distinct positive singular values of $X$, i.e. the number of distinct positive eigenvalues of $|X|$, with $m(0)=0$. The order is the Loewner order: $Y\\le Z$ iff $Z-Y$ is positive semidefinite.",
+          "hypotheses": "$\\operatorname{Re}X\\ge 0$.",
+          "reviewer": "site-review--nYJ0sx5_uuao_tF5JduxjFG2LrYRl4N09-015Y0Mi8",
+          "scope": "Original curated target direct-b08357e929852c9afcfdb05e / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Notation: $\\operatorname{Re}X=(X+X^*)/2$, $|X|=(X^*X)^{1/2}$, $X$ is accretive if $\\operatorname{Re}X\\ge0$, and $\\le$ is the Loewner order. Let $m(X)$ be the number of distinct positive singular values of $X$ (so $m(0)=0$). For every $n$ and every accretive $X\\in M_n(\\mathbb C)$, $0\\le\\operatorname{Re}X\\le m(X)|X|\\le\\operatorname{rank}(X)|X|\\le n|X|$. The case $X=0$ and singular $X$ are included."
+        },
+        "dependencies": "Spectral decomposition of $|X|$, the polar relation $\\|Xv\\|=s_j\\|v\\|$ on eigenspaces of $|X|$, Cauchy–Schwarz; the projection-count pinching inequality of Hayashi (2001, Lemma 5) / Ogawa–Hayashi (2002, Appendix B, Lemma 4, (61)).",
+        "domains": "$n\\in\\mathbb N$, $X\\in M_n(\\mathbb C)$.",
+        "evidence": {
+          "audit_sha256": "22f0f432d09702792cb3e9b10d8035404e987ddd8b5308e232366c82103512e9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0662df1d275f307511e87b773616dda9684dbad7f93033140c927107980b8f9f"
+        },
+        "nonvacuity": "Any positive semidefinite $X$, e.g. $X=I$, is accretive; the source's verify.py checks noncommuting and singular rational examples in dimensions 1–6, and Theorem 5's triangular $X=G^{1/2}TG^{1/2}$ is strictly accretive.",
+        "preparer": "site-publication-52a5eb45ab2b486f12e8f609adde63fba74a8bee",
+        "reviewer": "site-review--nYJ0sx5_uuao_tF5JduxjFG2LrYRl4N09-015Y0Mi8",
+        "source_sha256": "da3295f234557e50f1c07ce137521bb20f72b702a8810f1bdfc86685e3896e47",
+        "target_digest": "87c2def50c3688dff1e8432c8c511db30a08e192105f7f81f78d3d22bc7cb830"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "52a5eb45ab2b486f12e8f609adde63fba74a8bee",
         "sha256": "da3295f234557e50f1c07ce137521bb20f72b702a8810f1bdfc86685e3896e47"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "87c2def50c3688dff1e8432c8c511db30a08e192105f7f81f78d3d22bc7cb830"
     }
   }
